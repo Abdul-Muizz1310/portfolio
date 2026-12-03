@@ -4,7 +4,6 @@ import reactPlugin from "eslint-plugin-react";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
 import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
 import nextPlugin from "@next/eslint-plugin-next";
-import reactCompilerPlugin from "eslint-plugin-react-compiler";
 
 const eslintConfig = defineConfig([
   // Global ignores
@@ -54,6 +53,8 @@ const eslintConfig = defineConfig([
     rules: {
       ...reactPlugin.configs.recommended.rules,
       ...reactPlugin.configs["jsx-runtime"].rules,
+      // Includes the React Compiler rules (purity, refs, immutability, ...)
+      // that replaced the deprecated eslint-plugin-react-compiler.
       ...reactHooksPlugin.configs["recommended-latest"].rules,
       ...jsxA11yPlugin.configs.recommended.rules,
       ...nextPlugin.configs.recommended.rules,
@@ -67,18 +68,6 @@ const eslintConfig = defineConfig([
     },
     settings: {
       react: { version: "detect" },
-    },
-  },
-
-  // React Compiler
-  {
-    name: "project/react-compiler",
-    files: ["**/*.{jsx,tsx}"],
-    plugins: {
-      "react-compiler": reactCompilerPlugin,
-    },
-    rules: {
-      "react-compiler/react-compiler": "error",
     },
   },
 ]);
