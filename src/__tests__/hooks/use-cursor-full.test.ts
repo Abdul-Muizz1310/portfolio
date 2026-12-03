@@ -1,9 +1,10 @@
 import { renderHook, act } from "@testing-library/react";
+import type { MockInstance } from "vitest";
 import { useCursor } from "@/hooks/use-cursor";
 
 describe("useCursor — full", () => {
-  let addSpy: ReturnType<typeof vi.spyOn>;
-  let removeSpy: ReturnType<typeof vi.spyOn>;
+  let addSpy: MockInstance<Document["addEventListener"]>;
+  let removeSpy: MockInstance<Document["removeEventListener"]>;
 
   beforeEach(() => {
     addSpy = vi.spyOn(document, "addEventListener");
